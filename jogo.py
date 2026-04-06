@@ -63,7 +63,7 @@ while True:
     if erros == max_erros:
         print(Fore.RED + f"Bah, {nome}. Perdeu! Palavra era {palavras}")
         break
-    
+
     mostrar_status()
 
     letras = input("Letra ou * para ver dica (perde 1 vida): ").upper()  # corrigido
@@ -90,3 +90,7 @@ while True:
     else:
         erros += 1
         print(Fore.RED + f"Letra '{letras}' não existe na palavra...")
+
+        tempo_final = time.time()
+        duracao = tempo_final - tempo_inicial
+        print(Fore.YELLOW + f"Jogo durou: {duracao:.2f} segundos")
