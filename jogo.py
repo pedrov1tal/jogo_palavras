@@ -56,6 +56,14 @@ def mostrar_status():  # corrigido nome
     print(Fore.WHITE + f"Erros: {erros}/{max_erros}")
 
 while True:
+    if "".join(palavra_escondida) == palavras:
+        print(Fore.GREEN + f"Parabéns {nome}! Você venceu 🎇🎇")
+        break
+
+    if erros == max_erros:
+        print(Fore.RED + f"Bah, {nome}. Perdeu! Palavra era {palavras}")
+        break
+    
     mostrar_status()
 
     letras = input("Letra ou * para ver dica (perde 1 vida): ").upper()  # corrigido
@@ -70,8 +78,15 @@ while True:
 
         continue
 
+    if letras in letras_usadas:
+        print(Fore.RED + "Letra já usada")
+        continue
+
     if letras in palavras:
         print(Fore.GREEN + f"Letra '{letras}' encontrada!")
+        for i in range(len(palavras)):
+            if palavras[i] == letras:
+                palavra_escondida[i] = letras
     else:
         erros += 1
         print(Fore.RED + f"Letra '{letras}' não existe na palavra...")
