@@ -1,0 +1,99 @@
+computador;maquina usada para processar dados
+teclado;usado para digitar no computador
+monitor;tela que exibe imagens
+internet;rede mundial de computadores
+programar;ato de criar codigos
+javascript;linguagem usada na web
+algoritmo;sequencia logica de passos
+variavel;elemento que armazena valor
+funcional;relacionado a funcao no codigo
+condicao;usado para tomar decisoes
+estrutura;base de organizacao do codigo
+servidor;fornece servicos na rede
+cliente;recebe dados do servidor
+bancodedados;armazenamento estruturado
+arquivos;dados salvos no sistema
+diretorio;organiza arquivos no sistema
+software;programas do computador
+hardware;parte fisica do sistema
+seguranca;protecao de dados e sistemas
+criptografia;protege informacoes
+antivirus;combate programas maliciosos
+firewall;barreira de seguranca
+processador;executa instrucoes do sistema
+memoria;guarda dados temporarios
+armazenar;guardar informacoes
+aplicativo;programa de celular
+navegador;abre paginas da internet
+download;baixar arquivos da internet
+upload;enviar arquivos para internet
+plataforma;base para executar sistemas
+framework;estrutura para desenvolvimento
+biblioteca;conjunto de funcoes prontas
+terminal;interface de comandos
+comandos;instrucoes digitadas
+interface;meio de interacao com sistema
+usuario;pessoa que utiliza sistema
+password;codigo de acesso seguro
+loginuser;entrada de usuario no sistema
+emailuser;mensagem eletronica pessoal
+conexao;ligacao entre dispositivos
+roteador;distribui sinal de internet
+wireless;conexao sem fio
+tecnologia;area de inovacao digital
+inteligente;capaz de aprender e adaptar
+automacao;processos automaticos
+digitalizar;converter para formato digital
+programador;profissional que cria sistemas
+desenvolver;criar e melhorar sistemas
+otimizacao;melhorar desempenho
+renderizar;processar imagens ou graficos
+simulacao;imitar situacoes reais
+interativo;permite interacao do usuario
+multimidia;combina audio e video
+streaming;transmissao em tempo real
+plataformas;ambientes digitais diversos
+configurar;ajustar sistema
+personalizar;adaptar ao usuario
+notebook;computador portatil
+smartphone;telefone inteligente
+aplicacoes;programas executaveis
+conectado;ligado a rede
+tecnologo;profissional da tecnologia
+codificar;escrever codigo
+depuracao;corrigir erros no codigo
+compilador;traduz codigo fonte
+interpretar;executa codigo linha a linha
+executavel;arquivo pronto para rodar
+sintatico;relacionado a sintaxe
+semantico;relacionado ao significado
+recursivo;funcao que chama a si mesma
+iteracao;repeticao de processo
+parametro;valor passado a funcao
+argumento;dado enviado a funcao
+instancia;objeto criado a partir de classe
+abstracao;oculta detalhes complexos
+herdanca;reutilizacao de codigo
+polimorfismo;multiplas formas de uso
+encapsular;proteger dados internos
+estruturao;organizacao de dados
+sequencial;segue ordem definida
+condicional;executa sob condicao
+aleatorio;sem ordem definida
+probabilidade;chance de ocorrer
+estatistica;analise de dados
+matematica;ciencia dos numeros
+geometria;estudo das formas
+calcular;realizar operacoes
+resultado;valor obtido
+operacao;acao matematica
+divisao;operacao de dividir
+multiplicar;operacao de multiplicacao
+subtracao;operacao de diminuir
+adicionar;operacao de somar
+equacao;igualdade matematica
+variancia;medida de dispersao
+frequencia;quantidade de repeticoes
+amostragem;parte de um conjunto
+populacao;conjunto total analisado
+tendencia;direcao de crescimento
