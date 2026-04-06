@@ -7,7 +7,7 @@ init(autoreset=True)
 print(Fore.BLUE + "=== JOGO DESCUBRA SUA PALAVRA ===")
 nome = input(Fore.MAGENTA + "Nome do Jogador: ")
 
-tempo_incial = time.time()
+tempo_inicial = time.time()
 
 palavra = []
 dica = []
@@ -19,10 +19,59 @@ def carregar_palavras():
         with open("palavras.txt", "r", encoding="utf-8") as arq:
             dados = arq.readlines()
             for linha in dados:
-                partes = linha.split(";")
-                palavra.append(partes[0])
+                partes = linha.strip().split(";")  # corrigido
+                palavra.append(partes[0].upper())
                 dica.append(partes[1])
 
     except FileNotFoundError:
         print(Fore.RED + "Arquivo palavras.txt não encontrado") 
-        exit(1)   # 1: Indica saida por erro de execução   
+        exit(1)
+
+carregar_palavras()
+
+num = random.randint(0, len(palavra)-1)
+
+palavras = palavra[num]
+dicas = dica[num]
+
+letras_usadas = [palavras[0]]
+palavra_escondida = ["_"] * len(palavras)
+
+for i in range(0, len(palavras)):
+    if palavras[i] == palavras[0]:
+        palavra_escondida[i] = palavras[0]  # corrigido (= ao invés de ==)
+
+carinhas = [
+    "😀😀😀😀😀",
+    "😡😀😀😀😀",
+    "😡😡😀😀😀",
+    "😡😡😡😀😀",
+    "😡😡😡😡😀",
+    "😱😱😱😱😱"
+]
+
+def mostrar_status():  # corrigido nome
+    print(Fore.YELLOW + f"Status: {carinhas[erros]}")
+    print(Fore.GREEN + f"Palavra: {' '.join(palavra_escondida)}")
+    print(Fore.WHITE + f"Erros: {erros}/{max_erros}")
+
+while True:
+    mostrar_status()
+
+    letras = input("Letra ou * para ver dica (perde 1 vida): ").upper()  # corrigido
+
+    if letras == "*":
+        if "*" in letras_usadas:
+            print(Fore.RED + "Dica já Usada")
+        else:
+            print(Fore.YELLOW + f"Dica: {dicas}")
+            erros += 1
+            letras_usadas.append("*")
+
+        continue
+
+    if letras in palavras:
+        print(Fore.GREEN + f"Letra '{letras}' encontrada!")
+    else:
+        erros += 1
+        print(Fore.RED + f"Letra '{letras}' não existe na palavra...")
