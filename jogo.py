@@ -1,6 +1,6 @@
 import random
 import time
-from colorama import init, Fore
+from colorama import Fore, init
 
 init(autoreset=True)
 
@@ -8,38 +8,62 @@ print(Fore.BLUE + "=== JOGO DESCUBRA SUA PALAVRA ===")
 nome = input(Fore.MAGENTA + "Nome do Jogador: ")
 
 tempo_inicial = time.time()
-
-palavra = []
-dica = []
-erros = 0 
+erros = 0
 max_erros = 6
 
+
 def carregar_palavras():
+    palavras = []
+    dicas = []
+
     try:
-        with open("palavras.txt", "r", encoding="utf-8") as arq:
-            dados = arq.readlines()
-            for linha in dados:
-                partes = linha.strip().split(";")  # corrigido
-                palavra.append(partes[0].upper())
-                dica.append(partes[1])
-
+        with open("palavras.txt", "r", encoding="utf-8") as arquivo:
+            for linha in arquivo:
+                palavra, dica = linha.strip().split(";")
+                palavras.append(palavra.upper())
+                dicas.append(dica)
     except FileNotFoundError:
-        print(Fore.RED + "Arquivo palavras.txt não encontrado") 
-        exit(1)
+        print(Fore.RED + "Arquivo palavras.txt não encontrado")
+        raise SystemExit(1)
 
-carregar_palavras()
+    return palavras, dicas
 
-num = random.randint(0, len(palavra)-1)
 
-palavras = palavra[num]
-dicas = dica[num]
+def mostrar_status():
+    print(Fore.YELLOW + f"Status: {carinhas[erros]}")
+    print(Fore.GREEN + f"Palavra: {' '.join(palavra_escondida)}")
+    print(Fore.WHITE + f"Erros: {erros}/{max_erros}")
 
-letras_usadas = [palavras[0]]
-palavra_escondida = ["_"] * len(palavras)
 
-for i in range(0, len(palavras)):
-    if palavras[i] == palavras[0]:
-        palavra_escondida[i] = palavras[0]  # corrigido (= ao invés de ==)
+def jogo_terminou():
+    if "".join(palavra_escondida) == palavra_secreta:
+        print(Fore.GREEN + f"Parabéns {nome}! Você venceu!")
+        return True
+
+    if erros == max_erros:
+        print(Fore.RED + f"Bah, {nome}. Perdeu! Palavra era {palavra_secreta}")
+        return True
+
+    return False
+
+
+def revelar_letra(letra):
+    for indice, letra_atual in enumerate(palavra_secreta):
+        if letra_atual == letra:
+            palavra_escondida[indice] = letra
+
+
+lista_palavras, lista_dicas = carregar_palavras()
+indice_sorteado = random.randint(0, len(lista_palavras) - 1)
+palavra_secreta = lista_palavras[indice_sorteado]
+dica_atual = lista_dicas[indice_sorteado]
+
+primeira_letra = palavra_secreta[0]
+letras_usadas = [primeira_letra]
+palavra_escondida = [
+    primeira_letra if letra == primeira_letra else "_"
+    for letra in palavra_secreta
+]
 
 carinhas = [
     "😀😀😀😀😀",
@@ -47,50 +71,39 @@ carinhas = [
     "😡😡😀😀😀",
     "😡😡😡😀😀",
     "😡😡😡😡😀",
-    "😱😱😱😱😱"
+    "😱😱😱😱😱",
 ]
 
-def mostrar_status():  # corrigido nome
-    print(Fore.YELLOW + f"Status: {carinhas[erros]}")
-    print(Fore.GREEN + f"Palavra: {' '.join(palavra_escondida)}")
-    print(Fore.WHITE + f"Erros: {erros}/{max_erros}")
-
 while True:
-    if "".join(palavra_escondida) == palavras:
-        print(Fore.GREEN + f"Parabéns {nome}! Você venceu 🎇🎇")
-        break
-
-    if erros == max_erros:
-        print(Fore.RED + f"Bah, {nome}. Perdeu! Palavra era {palavras}")
+    if jogo_terminou():
         break
 
     mostrar_status()
+    letra = input("Letra ou * para ver dica (perde 1 vida): ").upper()
 
-    letras = input("Letra ou * para ver dica (perde 1 vida): ").upper()  # corrigido
-
-    if letras == "*":
+    if letra == "*":
         if "*" in letras_usadas:
-            print(Fore.RED + "Dica já Usada")
-        else:
-            print(Fore.YELLOW + f"Dica: {dicas}")
-            erros += 1
-            letras_usadas.append("*")
+            print(Fore.RED + "Dica já usada")
+            continue
 
+        print(Fore.YELLOW + f"Dica: {dica_atual}")
+        erros += 1
+        letras_usadas.append("*")
         continue
 
-    if letras in letras_usadas:
+    if letra in letras_usadas:
         print(Fore.RED + "Letra já usada")
         continue
 
-    if letras in palavras:
-        print(Fore.GREEN + f"Letra '{letras}' encontrada!")
-        for i in range(len(palavras)):
-            if palavras[i] == letras:
-                palavra_escondida[i] = letras
-    else:
-        erros += 1
-        print(Fore.RED + f"Letra '{letras}' não existe na palavra...")
+    letras_usadas.append(letra)
 
-        tempo_final = time.time()
-        duracao = tempo_final - tempo_inicial
-        print(Fore.YELLOW + f"Jogo durou: {duracao:.2f} segundos")
+    if letra in palavra_secreta:
+        print(Fore.GREEN + f"Letra '{letra}' encontrada!")
+        revelar_letra(letra)
+        continue
+
+    erros += 1
+    print(Fore.RED + f"Letra '{letra}' não existe na palavra...")
+
+duracao = time.time() - tempo_inicial
+print(Fore.YELLOW + f"Jogo durou: {duracao:.2f} segundos")
